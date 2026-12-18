@@ -13,3 +13,9 @@ Site estático publicado no Render. Cada vez que um arquivo muda na branch `main
 3. Clique em "Commit changes". Em cerca de 1 minuto o site atualiza.
 
 O link de afiliado aparece 6 vezes no `index.html` (procure por `rel="sponsored`). Troque todos de uma vez.
+
+## Parâmetros de rastreamento
+Um script no fim do `index.html` lê `sub1` a `sub5` e `gclid` do endereço da página e os acrescenta aos links de afiliado quando o visitante clica. A página não redireciona sozinha.
+
+Exemplo de URL final no Google Ads:
+`https://guia-articular.onrender.com/?sub1={keyword}&sub2={gclid}&sub3={matchtype}`
