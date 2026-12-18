@@ -19,3 +19,11 @@ Um script no fim do `index.html` lê `sub1` a `sub5` e `gclid` do endereço da p
 
 Exemplo de URL final no Google Ads:
 `https://guia-articular.onrender.com/?sub1={keyword}&sub2={gclid}&sub3={matchtype}`
+
+## Páginas dos sitelinks
+- `/ingredientes/` → `ingredientes/index.html`
+- `/modo-de-uso/` → `modo-de-uso/index.html`
+- `/precio/` → `precio/index.html`
+- `/preguntas/` → `preguntas/index.html`
+
+Cada uma tem os botões com o mesmo link de afiliado e o mesmo script de parâmetros.
