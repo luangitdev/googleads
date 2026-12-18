@@ -3,7 +3,7 @@
 Site estático publicado no Render. Cada vez que um arquivo muda na branch `main`, o Render publica a nova versão sozinho em cerca de 1 minuto.
 
 ## Arquivos
-- `index.html`: a review do Flexosamine (Costa Rica).
+- `index.html`: a review do Flexosamine (Guatemala).
 - `privacidad.html` e `terminos.html`: política de privacidade e termos de uso.
 - `img/flexosamine.webp`: foto do produto.
 
