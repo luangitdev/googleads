@@ -105,6 +105,19 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}footer nav a{color:var(--ink)}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;font-weight:600;white-space:normal}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<!-- Google tag (gtag.js) do Google Ads -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-16629965630"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-16629965630');
+  /* Evento "clique_oferta" ao clicar num botão da oferta. Não impede nem atrasa a navegação. */
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[rel~="sponsored"]');
+    if (a) { try { gtag('event', 'clique_oferta', {transport_type: 'beacon', link_url: a.href.split('?')[0]}); } catch(err){} }
+  }, true);
+</script>
 </head>
 <body>
 

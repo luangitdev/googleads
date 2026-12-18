@@ -106,6 +106,19 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}footer nav a{color:var(--ink)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <style>.sub.hero .in{display:block}.sub.hero h1{font-size:clamp(30px,4.2vw,46px)}.sub.hero p{margin-bottom:18px}.box{max-width:820px}.box p,.box li{max-width:none}.mini{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.mini img{width:120px;height:auto;filter:drop-shadow(0 8px 14px rgba(0,0,0,.3))}header nav a[aria-current]{color:var(--ink);font-weight:600}</style>
+<!-- Google tag (gtag.js) do Google Ads -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-16629965630"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-16629965630');
+  /* Evento "clique_oferta" ao clicar num botão da oferta. Não impede nem atrasa a navegação. */
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[rel~="sponsored"]');
+    if (a) { try { gtag('event', 'clique_oferta', {transport_type: 'beacon', link_url: a.href.split('?')[0]}); } catch(err){} }
+  }, true);
+</script>
 </head>
 <body>
 <header class="band">

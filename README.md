@@ -27,3 +27,6 @@ Exemplo de URL final no Google Ads:
 - `/preguntas/` → `preguntas/index.html`
 
 Cada uma tem os botões com o mesmo link de afiliado e o mesmo script de parâmetros.
+
+## Tag do Google Ads
+Todas as páginas têm a tag `AW-16629965630` no `<head>` e enviam o evento `clique_oferta` quando alguém clica num botão da oferta. Para isso contar como conversão no Google Ads, crie a ação de conversão e troque o evento por `gtag('event', 'conversion', {send_to: 'AW-16629965630/SEU_ROTULO'})`.
