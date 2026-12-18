@@ -1,0 +1,15 @@
+# Site de reviews (Google Ads)
+
+Site estático publicado no Render. Cada vez que um arquivo muda na branch `main`, o Render publica a nova versão sozinho em cerca de 1 minuto.
+
+## Arquivos
+- `index.html`: a review do Flexosamine (Costa Rica).
+- `privacidad.html` e `terminos.html`: política de privacidade e termos de uso.
+- `img/flexosamine.webp`: foto do produto.
+
+## Como editar um texto
+1. Abra o arquivo aqui no GitHub e clique no ícone de lápis.
+2. Use Ctrl+F para achar o texto, troque só as palavras entre as tags (`<p>...</p>`, `<h2>...</h2>`).
+3. Clique em "Commit changes". Em cerca de 1 minuto o site atualiza.
+
+O link de afiliado aparece 6 vezes no `index.html` (procure por `rel="sponsored`). Troque todos de uma vez.
