@@ -2,7 +2,7 @@
 
 Site estático publicado no Render. Cada produto fica numa pasta própria, no idioma do país:
 
-- `/pl/mellow-zen/`: review do Mellow Zen (Polônia, em polonês).
+- `/pl/mellow-zen/`: review do Mellow Zen (Polônia, em polonês), com as páginas dos sitelinks `sklad/`, `jak-zamowic/` e `pytania/`.
 - `/pl/polityka-prywatnosci/` e `/pl/regulamin/`: privacidade e termos em polonês.
 - `/privacy/` e `/terms/`: privacidade e termos em inglês.
 - `/`: página inicial em inglês com a lista de reviews.
