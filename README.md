@@ -30,3 +30,6 @@ Cada uma tem os botões com o mesmo link de afiliado e o mesmo script de parâme
 
 ## Tag do Google Ads
 Todas as páginas têm a tag `AW-16629965630` no `<head>` e enviam o evento `clique_oferta` quando alguém clica num botão da oferta. Para isso contar como conversão no Google Ads, crie a ação de conversão e troque o evento por `gtag('event', 'conversion', {send_to: 'AW-16629965630/SEU_ROTULO'})`.
+
+## Pasta nutri-notes
+A pasta `nutri-notes/` é outro site estático no Render (nutri-notes), com reviews para a Europa. O Render publica esse site só a partir dessa pasta. Veja `nutri-notes/README.md`.
