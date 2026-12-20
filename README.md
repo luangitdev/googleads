@@ -9,8 +9,6 @@ Um repositório, um site do Render por pasta. Cada site publica só a própria p
 
 Cada produto fica numa subpasta: `guia-articular/flexosamine/` vira `guia-articular.onrender.com/flexosamine/`. Para um produto novo, copie a pasta de um produto, troque textos, preço, imagem e link de afiliado.
 
-Os arquivos soltos na raiz do repositório (`index.html`, `img/`, `ingredientes/` e outros) são a versão antiga do guia-articular e saem assim que o site passar a publicar a pasta `guia-articular/`.
-
 ## guia-articular
 - `flexosamine/`: review do Flexosamine (Guatemala) e as páginas dos sitelinks (`ingredientes/`, `modo-de-uso/`, `precio/`, `preguntas/`).
 - `privacidad.html` e `terminos.html`: valem para todos os produtos do site.
