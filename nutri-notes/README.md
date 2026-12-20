@@ -20,3 +20,8 @@ O tag `AW-16629965630` carrega com consentimento negado (Consent Mode v2) até o
 
 ## Novo produto
 Copie a pasta do Mellow Zen para `/<pais>/<produto>/`, troque textos, preço e link, e acrescente o item na lista do `index.html`.
+
+## Cores e foto
+- As cores ficam nas variáveis do início de `assets/style.css` (hoje as do rótulo do Mellow Zen: lilás, pérola, âmbar, dourado e grafite).
+- Para um produto com outras cores, redefina só as variáveis num `<style>` dentro da página dele, por exemplo `:root{--hero-bg:#e6f0ea;--cta:#2f6b4f}`.
+- A foto de cada produto fica na pasta dele, em WebP (a do Mellow Zen tem 511x960 e 42 KB).
