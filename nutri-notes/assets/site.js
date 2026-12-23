@@ -1,17 +1,18 @@
 /* Nutri Notes: consentimento de cookies (Google Consent Mode v2), evento de clique na oferta,
    repasse de sub1..sub5 e gclid para os botões da oferta e barra fixa. A página nunca redireciona sozinha. */
-/* Microsoft Clarity: coloque aqui o ID do projeto (Settings > Overview > Project ID). Vazio = Clarity desligado.
-   Começa sempre sem consentimento (sem cookies, sem ligar visitas da mesma pessoa) e só passa a usar cookies
-   depois que o visitante clica em aceitar no aviso. */
-var CLARITY_ID='';
-if(CLARITY_ID){
+/* Microsoft Clarity: ID do projeto (Settings > Overview > Project ID). Vazio = Clarity desligado.
+   Na UE o Clarity só é carregado depois que o visitante aceita os cookies no aviso.
+   Sem aceite, nada do Clarity roda na página. */
+var CLARITY_ID='zxpubryrqb';
+function nnLoadClarity(){
+  if(!CLARITY_ID||window.nnClarityOn)return;
+  window.nnClarityOn=true;
   (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
   t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
   y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",CLARITY_ID);
-  var nnSaved=null;try{nnSaved=localStorage.getItem('nn_consent')}catch(e){}
-  var nnC=nnSaved==='granted'?'granted':'denied';
-  window.clarity('consentv2',{ad_Storage:nnC,analytics_Storage:nnC});
+  window.clarity('consentv2',{ad_Storage:'granted',analytics_Storage:'granted'});
 }
+(function(){var v=null;try{v=localStorage.getItem('nn_consent')}catch(e){}if(v==='granted')nnLoadClarity();})();
 
 (function(){
   var lang=(document.documentElement.lang||'en').slice(0,2);
@@ -25,11 +26,9 @@ if(CLARITY_ID){
   function apply(v){
     var s=v==='granted'?'granted':'denied';
     gtag('consent','update',{ad_storage:s,ad_user_data:s,ad_personalization:s,analytics_storage:s});
-    if(window.clarity){
-      try{
-        window.clarity('consentv2',{ad_Storage:s,analytics_Storage:s});
-        if(s==='denied')window.clarity('consent',false);
-      }catch(e){}
+    if(s==='granted'){nnLoadClarity();}
+    else if(window.clarity){
+      try{window.clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'denied'});window.clarity('consent',false);}catch(e){}
     }
   }
   function close(b){if(b&&b.parentNode)b.parentNode.removeChild(b);document.body.classList.remove('consent-open')}

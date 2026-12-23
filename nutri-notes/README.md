@@ -27,6 +27,6 @@ Copie a pasta do Mellow Zen para `/<pais>/<produto>/`, troque textos, preço e l
 - A foto de cada produto fica na pasta dele, em WebP (a do Mellow Zen tem 511x960 e 42 KB).
 
 ## Microsoft Clarity
-- O ID do projeto do Clarity fica numa linha só, no começo de `assets/site.js`: `var CLARITY_ID='abc123xyz';`. Vazio, o Clarity fica desligado.
+- ID do projeto: `zxpubryrqb`, numa linha só no começo de `assets/site.js` (`var CLARITY_ID='zxpubryrqb';`). Vazio, o Clarity fica desligado.
 - Vale para todas as páginas, porque todas carregam `assets/site.js`.
-- O Clarity começa sempre sem consentimento, sem cookies. Quando o visitante aceita no aviso, a página manda `clarity('consentv2', granted)`. Se recusar, manda `denied` e apaga os cookies do Clarity.
+- O Clarity só é carregado depois que o visitante clica em aceitar no aviso de cookies. Quem recusa não é gravado. Se alguém aceitou e depois recusa em "Ustawienia cookies", a página manda o sinal de recusa e apaga os cookies do Clarity.
