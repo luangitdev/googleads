@@ -25,6 +25,8 @@ header nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}header nav a{text
 .hero .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,56px);align-items:center}
 .eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:var(--hero-chip);padding:6px 12px;border-radius:999px;margin-bottom:16px}
 .lede{font-size:clamp(18px,1.6vw,21px);opacity:.95}
+.facts{list-style:none;padding:14px 18px;margin:18px 0 0;display:grid;gap:6px;background:light-dark(rgba(255,255,255,.6),rgba(255,255,255,.06));border:1px solid var(--line);border-radius:12px;font-size:16px;max-width:62ch}
+.facts b{font-weight:700}
 .offer{display:flex;align-items:center;gap:14px 20px;flex-wrap:wrap;margin:22px 0 18px}
 .price{font-family:Newsreader,Georgia,serif;font-size:clamp(38px,4vw,50px);font-weight:600;line-height:1}
 .old{font-size:20px;opacity:.75;text-decoration:line-through}
