@@ -1,22 +1,36 @@
 /* Nutri Notes: consentimento de cookies (Google Consent Mode v2), evento de clique na oferta,
    repasse de sub1..sub5 e gclid para os botões da oferta e barra fixa. A página nunca redireciona sozinha. */
-/* Google Analytics 4: coloque aqui o ID de medição (G-XXXXXXXXXX). Vazio = GA4 desligado.
-   Usa o mesmo gtag e o mesmo consentimento do Google Ads: sem cookies antes do aceite. */
-var GA4_ID='';
-if(GA4_ID&&typeof gtag==='function'){gtag('config',GA4_ID);}
+/* Microsoft Clarity: coloque aqui o ID do projeto (Settings > Overview > Project ID). Vazio = Clarity desligado.
+   Começa sempre sem consentimento (sem cookies, sem ligar visitas da mesma pessoa) e só passa a usar cookies
+   depois que o visitante clica em aceitar no aviso. */
+var CLARITY_ID='';
+if(CLARITY_ID){
+  (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",CLARITY_ID);
+  var nnSaved=null;try{nnSaved=localStorage.getItem('nn_consent')}catch(e){}
+  var nnC=nnSaved==='granted'?'granted':'denied';
+  window.clarity('consentv2',{ad_Storage:nnC,analytics_Storage:nnC});
+}
 
 (function(){
   var lang=(document.documentElement.lang||'en').slice(0,2);
   var T={
-    pl:{txt:'Używamy plików cookie Google Ads i Google Analytics, aby mierzyć skuteczność reklam i liczyć odwiedziny. Możesz je zaakceptować albo odrzucić. Szczegóły w ',link:'polityce prywatności',href:'/pl/polityka-prywatnosci/',yes:'Akceptuję',no:'Odrzucam'},
-    en:{txt:'We use Google Ads and Google Analytics cookies to measure our ads and count visits. You can accept or reject them. Details in our ',link:'privacy policy',href:'/privacy/',yes:'Accept',no:'Reject'}
+    pl:{txt:'Używamy plików cookie Google Ads i Microsoft Clarity, aby mierzyć skuteczność reklam i sprawdzać, jak odwiedzający korzystają ze strony. Możesz je zaakceptować albo odrzucić. Szczegóły w ',link:'polityce prywatności',href:'/pl/polityka-prywatnosci/',yes:'Akceptuję',no:'Odrzucam'},
+    en:{txt:'We use Google Ads and Microsoft Clarity cookies to measure our ads and see how visitors use the site. You can accept or reject them. Details in our ',link:'privacy policy',href:'/privacy/',yes:'Accept',no:'Reject'}
   }[lang]||null;
-  if(!T)T={txt:'We use Google Ads and Google Analytics cookies to measure our ads and count visits. You can accept or reject them. Details in our ',link:'privacy policy',href:'/privacy/',yes:'Accept',no:'Reject'};
+  if(!T)T={txt:'We use Google Ads and Microsoft Clarity cookies to measure our ads and see how visitors use the site. You can accept or reject them. Details in our ',link:'privacy policy',href:'/privacy/',yes:'Accept',no:'Reject'};
   var KEY='nn_consent';
 
   function apply(v){
     var s=v==='granted'?'granted':'denied';
     gtag('consent','update',{ad_storage:s,ad_user_data:s,ad_personalization:s,analytics_storage:s});
+    if(window.clarity){
+      try{
+        window.clarity('consentv2',{ad_Storage:s,analytics_Storage:s});
+        if(s==='denied')window.clarity('consent',false);
+      }catch(e){}
+    }
   }
   function close(b){if(b&&b.parentNode)b.parentNode.removeChild(b);document.body.classList.remove('consent-open')}
   function show(){

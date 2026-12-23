@@ -26,7 +26,7 @@ Copie a pasta do Mellow Zen para `/<pais>/<produto>/`, troque textos, preço e l
 - Para um produto com outras cores, redefina só as variáveis num `<style>` dentro da página dele, por exemplo `:root{--hero-bg:#e6f0ea;--cta:#2f6b4f}`.
 - A foto de cada produto fica na pasta dele, em WebP (a do Mellow Zen tem 511x960 e 42 KB).
 
-## Google Analytics 4
-- O ID de medição fica numa linha só, no começo de `assets/site.js`: `var GA4_ID='G-XXXXXXXXXX';`. Vazio, o GA4 fica desligado.
+## Microsoft Clarity
+- O ID do projeto do Clarity fica numa linha só, no começo de `assets/site.js`: `var CLARITY_ID='abc123xyz';`. Vazio, o Clarity fica desligado.
 - Vale para todas as páginas, porque todas carregam `assets/site.js`.
-- Usa o mesmo gtag e o mesmo aviso de cookies do Google Ads: antes do aceite, nenhum cookie é gravado, e o GA4 só envia sinais sem cookie.
+- O Clarity começa sempre sem consentimento, sem cookies. Quando o visitante aceita no aviso, a página manda `clarity('consentv2', granted)`. Se recusar, manda `denied` e apaga os cookies do Clarity.
