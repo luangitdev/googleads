@@ -1,12 +1,17 @@
 /* Nutri Notes: consentimento de cookies (Google Consent Mode v2), evento de clique na oferta,
    repasse de sub1..sub5 e gclid para os botões da oferta e barra fixa. A página nunca redireciona sozinha. */
+/* Google Analytics 4: coloque aqui o ID de medição (G-XXXXXXXXXX). Vazio = GA4 desligado.
+   Usa o mesmo gtag e o mesmo consentimento do Google Ads: sem cookies antes do aceite. */
+var GA4_ID='';
+if(GA4_ID&&typeof gtag==='function'){gtag('config',GA4_ID);}
+
 (function(){
   var lang=(document.documentElement.lang||'en').slice(0,2);
   var T={
-    pl:{txt:'Używamy plików cookie Google Ads, aby mierzyć skuteczność reklam. Możesz je zaakceptować albo odrzucić. Szczegóły w ',link:'polityce prywatności',href:'/pl/polityka-prywatnosci/',yes:'Akceptuję',no:'Odrzucam'},
-    en:{txt:'We use Google Ads cookies to measure how our ads perform. You can accept or reject them. Details in our ',link:'privacy policy',href:'/privacy/',yes:'Accept',no:'Reject'}
+    pl:{txt:'Używamy plików cookie Google Ads i Google Analytics, aby mierzyć skuteczność reklam i liczyć odwiedziny. Możesz je zaakceptować albo odrzucić. Szczegóły w ',link:'polityce prywatności',href:'/pl/polityka-prywatnosci/',yes:'Akceptuję',no:'Odrzucam'},
+    en:{txt:'We use Google Ads and Google Analytics cookies to measure our ads and count visits. You can accept or reject them. Details in our ',link:'privacy policy',href:'/privacy/',yes:'Accept',no:'Reject'}
   }[lang]||null;
-  if(!T)T={txt:'We use Google Ads cookies to measure how our ads perform. You can accept or reject them. Details in our ',link:'privacy policy',href:'/privacy/',yes:'Accept',no:'Reject'};
+  if(!T)T={txt:'We use Google Ads and Google Analytics cookies to measure our ads and count visits. You can accept or reject them. Details in our ',link:'privacy policy',href:'/privacy/',yes:'Accept',no:'Reject'};
   var KEY='nn_consent';
 
   function apply(v){

@@ -25,3 +25,8 @@ Copie a pasta do Mellow Zen para `/<pais>/<produto>/`, troque textos, preço e l
 - As cores ficam nas variáveis do início de `assets/style.css` (hoje as do rótulo do Mellow Zen: lilás, pérola, âmbar, dourado e grafite).
 - Para um produto com outras cores, redefina só as variáveis num `<style>` dentro da página dele, por exemplo `:root{--hero-bg:#e6f0ea;--cta:#2f6b4f}`.
 - A foto de cada produto fica na pasta dele, em WebP (a do Mellow Zen tem 511x960 e 42 KB).
+
+## Google Analytics 4
+- O ID de medição fica numa linha só, no começo de `assets/site.js`: `var GA4_ID='G-XXXXXXXXXX';`. Vazio, o GA4 fica desligado.
+- Vale para todas as páginas, porque todas carregam `assets/site.js`.
+- Usa o mesmo gtag e o mesmo aviso de cookies do Google Ads: antes do aceite, nenhum cookie é gravado, e o GA4 só envia sinais sem cookie.
