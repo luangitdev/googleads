@@ -30,3 +30,10 @@ Copie a pasta do Mellow Zen para `/<pais>/<produto>/`, troque textos, preço e l
 - ID do projeto: `zxpubryrqb`, numa linha só no começo de `assets/site.js` (`var CLARITY_ID='zxpubryrqb';`). Vazio, o Clarity fica desligado.
 - Vale para todas as páginas, porque todas carregam `assets/site.js`.
 - O Clarity só é carregado depois que o visitante clica em aceitar no aviso de cookies. Quem recusa não é gravado. Se alguém aceitou e depois recusa em "Ustawienia cookies", a página manda o sinal de recusa e apaga os cookies do Clarity.
+
+## Contador de visitas sem cookies
+- Endereço do app da Web do Apps Script em `var COUNTER_URL=...` no começo de `assets/site.js`. Vazio, o contador fica desligado.
+- Conta cada abertura de página e cada toque num link da oferta, por dia, página e origem (anúncio quando o endereço tem gclid ou sub1). Não usa cookies e não manda IP, gclid, subs nem outro identificador.
+- Números na planilha "Contador Nutri Notes" do Drive do Luan: aba Resumo (só visitas reais) e aba Contagem (preenchida pelo script).
+- Visitas de teste: abra qualquer página com `?nn_teste=1` e o aparelho passa a contar como teste (coluna Teste = sim). `?nn_teste=0` volta ao normal.
+- Código do script: `site-europa-tools/contador-apps-script.gs` na pasta do projeto.

@@ -14,6 +14,20 @@ function nnLoadClarity(){
 }
 (function(){var v=null;try{v=localStorage.getItem('nn_consent')}catch(e){}if(v==='granted')nnLoadClarity();})();
 
+/* Contador de visitas sem cookies: manda só "página aberta" e "toque na oferta", com o caminho da página
+   e se a visita veio de anúncio (gclid ou sub1 na URL). Não manda IP, gclid, subs nem outro identificador.
+   Vazio = contador desligado. Visitas de teste: abra a página com ?nn_teste=1 uma vez neste aparelho. */
+var COUNTER_URL='https://script.google.com/macros/s/AKfycbxnJSVfNiCiQe4yz7d_zlalPV5JKryHcBOwKMPpJEGloZnvVHzFApoEnYZAsHaFo2GIsQ/exec';
+(function(){
+  if(!COUNTER_URL||!navigator.sendBeacon)return;
+  var q=new URLSearchParams(location.search),test=false;
+  try{if(q.get('nn_teste')==='1')localStorage.setItem('nn_teste','1');if(q.get('nn_teste')==='0')localStorage.removeItem('nn_teste');test=localStorage.getItem('nn_teste')==='1'}catch(e){}
+  var ad=(q.get('gclid')||q.get('sub1'))?1:0;
+  function send(ev){try{navigator.sendBeacon(COUNTER_URL,JSON.stringify({e:ev,p:location.pathname,a:ad,t:test?1:0}))}catch(e){}}
+  send('v');
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[rel~="sponsored"]');if(a)send('c')},true);
+})();
+
 (function(){
   var lang=(document.documentElement.lang||'en').slice(0,2);
   var T={
