@@ -12,7 +12,7 @@ Site estático publicado no Render. Cada produto fica numa pasta própria, no id
 Link de afiliado: procure por `doctortraffox` (botões com `rel="sponsored"`). E-mail de contato: procure por `(wkrótce)` nas páginas em polonês e `(coming soon)` nas em inglês e troque pelo e-mail.
 
 ## Parâmetros de rastreamento
-O `assets/site.js` lê `sub1` a `sub5` e `gclid` do endereço da página e os acrescenta aos links da oferta. A página não redireciona sozinha.
+O `assets/site.js` lê `sub1` a `sub5` e `gclid` do endereço da página e os acrescenta aos links da oferta. Antes, tira acentos e troca espaços por hífen em sub1 a sub5 ("mellow zen" vira "mellow-zen"), porque o postback da Dr.Cash falha com espaço; o gclid passa idêntico. A página não redireciona sozinha.
 URL final no Google Ads: `https://nutri-notes.onrender.com/pl/mellow-zen/` com sufixo `sub1={keyword}&sub2={gclid}&sub3={matchtype}`.
 
 ## Cookies (UE)

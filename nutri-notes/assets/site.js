@@ -72,7 +72,8 @@ var COUNTER_URL='https://script.google.com/macros/s/AKfycbxnJSVfNiCiQe4yz7d_zlal
 
     /* sub1..sub5 e gclid da URL da página vão para os links da oferta */
     var q=new URLSearchParams(location.search),p=[];
-    ['sub1','sub2','sub3','sub4','sub5','gclid'].forEach(function(k){var v=q.get(k);if(v)p.push([k,v])});
+    function nnSub(v){/* sub1..sub5 sem espaço nem acento (ex.: "mellow zen gdzie kupić" vira "mellow-zen-gdzie-kupic"); um valor só com letras, números, - e _ (como o gclid) passa idêntico */if(/^[A-Za-z0-9_-]+$/.test(v))return v;var m={'ł':'l','Ł':'L','ß':'ss','æ':'ae','Æ':'AE','œ':'oe','Œ':'OE','ø':'o','Ø':'O','đ':'d','Đ':'D','ı':'i','ñ':'n','Ñ':'N'};v=v.replace(/[łŁßæÆœŒøØđĐıñÑ]/g,function(c){return m[c]});if(v.normalize)v=v.normalize('NFD').replace(/[\u0300-\u036f]/g,'');return v.replace(/[^A-Za-z0-9_-]+/g,'-').replace(/-{2,}/g,'-').replace(/^-+|-+$/g,'').slice(0,100)}
+    ['sub1','sub2','sub3','sub4','sub5','gclid'].forEach(function(k){var v=q.get(k);if(v&&k!=='gclid')v=nnSub(v);if(v)p.push([k,v])});
     if(p.length){
       document.querySelectorAll('a[rel~="sponsored"]').forEach(function(a){
         try{var u=new URL(a.href);p.forEach(function(kv){u.searchParams.set(kv[0],kv[1])});a.href=u.toString()}catch(e){}
