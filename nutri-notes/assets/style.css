@@ -105,4 +105,4 @@ body.consent-open .sticky{display:none}
 .theme-btn{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;line-height:1;display:inline-grid;place-items:center;cursor:pointer;padding:0}.theme-btn:hover{border-color:var(--mute)}.theme-btn:focus-visible{outline:3px solid var(--cta);outline-offset:2px}
 header .in{flex-wrap:nowrap}header nav{margin-left:auto}
 .theme-row{display:flex;justify-content:flex-end;max-width:760px;margin:0 auto;padding:12px 20px 0}
-@media(max-width:860px){header .in{flex-wrap:wrap}}
+@media(max-width:860px){header .in{flex-wrap:wrap;position:relative;padding-right:56px}header .theme-btn{position:absolute;right:0;top:0}}
