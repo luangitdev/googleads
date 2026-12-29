@@ -96,3 +96,23 @@ var COUNTER_URL='https://script.google.com/macros/s/AKfycbxnJSVfNiCiQe4yz7d_zlal
     if(a){try{gtag('event','clique_oferta',{transport_type:'beacon',link_url:a.href.split('?')[0]})}catch(err){}}
   },true);
 })();
+
+/* Botão de tema: claro por padrão; guarda só a escolha (nn_theme) quando a pessoa toca no botão. */
+(function(){
+  var pl=(document.documentElement.lang||'').slice(0,2)==='pl';
+  function dark(){return document.documentElement.getAttribute('data-theme')==='dark'}
+  function paint(){
+    var d=dark(),lab=pl?(d?'Włącz jasny motyw':'Włącz ciemny motyw'):(d?'Switch to light theme':'Switch to dark theme');
+    document.querySelectorAll('[data-theme-btn]').forEach(function(b){b.setAttribute('aria-pressed',d?'true':'false');b.setAttribute('aria-label',lab);b.title=lab;var s=b.querySelector('span');if(s)s.textContent=d?'☀':'☾'});
+  }
+  function init(){
+    paint();
+    document.querySelectorAll('[data-theme-btn]').forEach(function(b){b.addEventListener('click',function(){
+      var d=!dark();
+      if(d)document.documentElement.setAttribute('data-theme','dark');else document.documentElement.removeAttribute('data-theme');
+      try{localStorage.setItem('nn_theme',d?'dark':'light')}catch(e){}
+      paint();
+    })});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
